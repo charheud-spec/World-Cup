@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Cup 2026 Family Sweepstake</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--border:#334155;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{padding:30px;text-align:center;background:#020617;border-bottom:1px solid var(--border)}
+section{padding:20px}
+.grid{display:grid;gap:16px}
+.entrants-grid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.groups-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border-radius:12px;padding:16px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px;text-align:left}
+tr:nth-child(even){background:rgba(255,255,255,.03)}
+.owner{opacity:.75;font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+<h1>🏆 World Cup 2026 Family Sweepstake</h1>
+</header>
+
+<section>
+<h2>Leaderboard</h2>
+<div id="leaderboard"></div>
+</section>
+
+<section>
+<h2>Family Teams</h2>
+<div id="entrants" class="grid entrants-grid"></div>
+</section>
+
+<section>
+<h2>Groups</h2>
+<div id="groups" class="grid groups-grid"></div>
+</section>
+
+<script>
+const entrants={
+Thea:["Mexico","Iraq","New Zealand","Switzerland","Japan"],
+Logan:["Curacao","Czechia","Scotland","Belgium","Germany"],
+Ellis:["Qatar","Paraguay","Congo","Morocco","Colombia"],
+Georgia:["USA","Jordan","Australia","Turkey","Argentina"],
+Char:["Ghana","Bosnia","Portugal","Uruguay"],
+Alex:["South Africa","Uzbekistan","Austria","Norway"],
+Kris:["Cape Verde","Tunisia","Ecuador","France"],
+Gareth:["Slovakia","Saudi Arabia","England","Costa Rica"],
+Sam:["Algeria","Canada","Senegal","Spain"],
+Brian:["Ivory Coast","Netherlands","Haiti","Panama"],
+Vivienne:["Brazil","Sweden","Egypt","Iran"]
+};
+
+const colours={Thea:"#9b59b6",Logan:"#3498db",Ellis:"#2ecc71",Georgia:"#e74c3c",Char:"#f39c12",Alex:"#1abc9c",Kris:"#e84393",Gareth:"#95a5a6",Sam:"#f1c40f",Brian:"#800020",Vivienne:"#ffffff"};
+
+const groups={
+A:["Mexico","South Africa","South Korea","Czechia"],
+B:["Canada","Bosnia","Qatar","Switzerland"],
+C:["Brazil","Morocco","Haiti","Scotland"],
+D:["USA","Paraguay","Australia","Turkey"],
+E:["Germany","Curacao","Ivory Coast","Ecuador"],
+F:["Netherlands","Japan","Sweden","Tunisia"],
+G:["Belgium","Egypt","Iran","New Zealand"],
+H:["Spain","Cape Verde","Saudi Arabia","Uruguay"],
+I:["France","Senegal","Iraq","Norway"],
+J:["Argentina","Algeria","Austria","Jordan"],
+K:["Portugal","Congo","Uzbekistan","Colombia"],
+L:["England","Slovakia","Ghana","Panama"]
+};
+
+const ownerMap={};
+Object.entries(entrants).forEach(([o,t])=>t.forEach(team=>ownerMap[team]=o));
+
+document.getElementById("leaderboard").innerHTML=`<table>
+<tr><th>Rank</th><th>Name</th><th>Points</th></tr>
+${Object.keys(entrants).map((n,i)=>`<tr><td>${i+1}</td><td>${n}</td><td>0</td></tr>`).join("")}
+</table>`;
+
+const entrantsDiv=document.getElementById("entrants");
+Object.entries(entrants).forEach(([owner,teams])=>{
+ entrantsDiv.innerHTML+=`<div class="card"><h3>${owner}</h3>${teams.map(t=>`<div style="color:${colours[owner]}">${t}</div>`).join("")}</div>`;
+});
+
+const groupsDiv=document.getElementById("groups");
+Object.entries(groups).forEach(([g,teams])=>{
+ groupsDiv.innerHTML+=`<div class="card"><h3>Group ${g}</h3>${teams.map(t=>`<div>${t} <span class="owner">(${ownerMap[t]||"Unassigned"})</span></div>`).join("")}</div>`;
+});
+</script>
+</body>
+</html>
